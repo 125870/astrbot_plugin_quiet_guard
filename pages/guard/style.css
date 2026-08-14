@@ -1,0 +1,164 @@
+:root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --ok: #16a34a;
+    --ok-bg: #dcfce7;
+    --warn: #d97706;
+    --warn-bg: #fef3c7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --info: #2563eb;
+    --info-bg: #dbeafe;
+    --off: #94a3b8;
+    --off-bg: #f1f5f9;
+    --shadow: 0 1px 3px rgba(15, 23, 42, .08);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --border: #334155;
+        --ok: #4ade80;
+        --ok-bg: rgba(22, 163, 74, .18);
+        --warn: #fbbf24;
+        --warn-bg: rgba(217, 119, 6, .18);
+        --danger: #f87171;
+        --danger-bg: rgba(220, 38, 38, .18);
+        --info: #60a5fa;
+        --info-bg: rgba(37, 99, 235, .18);
+        --off: #64748b;
+        --off-bg: rgba(100, 116, 139, .18);
+        --shadow: 0 1px 3px rgba(0, 0, 0, .4);
+    }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 16px;
+    min-height: 100vh;
+}
+
+#app { max-width: 1080px; margin: 0 auto; }
+
+/* 顶栏 */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+.topbar h1 { font-size: 20px; font-weight: 700; display: inline; }
+.subtitle { color: var(--muted); font-size: 12px; margin-left: 8px; }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.clock { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+
+/* 分区标题 */
+.section-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 20px 0 10px;
+    letter-spacing: .5px;
+}
+
+/* 网格 */
+.grid { display: grid; gap: 12px; }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 900px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .grid-4, .grid-2 { grid-template-columns: 1fr; } }
+
+/* 卡片 */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+}
+.card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.card-icon { font-size: 18px; }
+.card-name { font-weight: 600; font-size: 14px; flex: 1; }
+.card-desc { color: var(--muted); font-size: 12px; }
+.card-foot { margin-top: 8px; font-size: 12px; color: var(--muted); }
+
+/* 徽章 */
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.badge-on { background: var(--ok-bg); color: var(--ok); }
+.badge-off { background: var(--off-bg); color: var(--off); }
+.badge-warn { background: var(--warn-bg); color: var(--warn); }
+.badge-danger { background: var(--danger-bg); color: var(--danger); }
+.badge-info { background: var(--info-bg); color: var(--info); }
+.badge-loading { background: var(--off-bg); color: var(--muted); }
+.badge-live { background: var(--ok-bg); color: var(--ok); animation: pulse 2s infinite; }
+@keyframes pulse { 50% { opacity: .6; } }
+
+/* 概率卡 */
+.prob-card { display: flex; gap: 24px; align-items: stretch; flex-wrap: wrap; }
+.prob-left { text-align: center; min-width: 180px; flex: 0 0 auto; }
+.prob-label { color: var(--muted); font-size: 13px; }
+.prob-value { font-size: 42px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--info); }
+.prob-range { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.prob-right { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 6px; }
+.prob-link { flex-basis: 100%; border-top: 1px dashed var(--border); padding-top: 10px; }
+.prob-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; }
+.prob-key { color: var(--muted); }
+.prob-val { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* 截断列表 */
+.trunc-body { display: flex; flex-direction: column; gap: 8px; }
+.trunc-empty { color: var(--muted); font-size: 13px; text-align: center; padding: 8px; }
+.trunc-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 13px;
+}
+.trunc-user { font-weight: 600; font-family: ui-monospace, monospace; }
+.trunc-remain { color: var(--warn); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* 关键词 */
+.kw-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.kw-item {
+    background: var(--info-bg); color: var(--info);
+    border-radius: 6px; padding: 2px 8px; font-size: 12px;
+}
+.kw-empty { color: var(--muted); font-size: 12px; }
+
+/* 状态文件 */
+.files-card { display: flex; flex-direction: column; gap: 6px; }
+.file-row { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; }
+.file-key { color: var(--muted); }
+.file-val { font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+/* 底部 */
+.footbar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 24px; color: var(--muted); font-size: 12px;
+}
+.footbar button {
+    background: var(--info); color: #fff; border: none;
+    border-radius: 8px; padding: 6px 16px; font-size: 13px; cursor: pointer;
+}
+.footbar button:hover { opacity: .9; }
+.footbar button:disabled { opacity: .5; cursor: not-allowed; }

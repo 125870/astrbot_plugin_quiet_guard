@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <title>规则守卫 · 实时监控</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="app">
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1>🛡️ 规则守卫</h1>
+                <span class="subtitle">深夜禁言 / 被动截断 / 批评截断 / 主动概率</span>
+            </div>
+            <div class="topbar-right">
+                <span id="serverTime" class="clock">--:--:--</span>
+                <span id="connBadge" class="badge badge-loading">连接中</span>
+            </div>
+        </header>
+
+        <div class="section-title">核心开关</div>
+        <div id="switchGrid" class="grid grid-4">
+            <div class="card" id="card-totalSilence">
+                <div class="card-head">
+                    <span class="card-icon">🔇</span>
+                    <span class="card-name">总静音</span>
+                    <span id="totalSilenceBadge" class="badge badge-off">关闭</span>
+                </div>
+                <div class="card-desc">关闭后所有被动回复停止，被艾特/引用也不再说话</div>
+            </div>
+            <div class="card" id="card-quietHours">
+                <div class="card-head">
+                    <span class="card-icon">🌙</span>
+                    <span class="card-name">深夜禁言</span>
+                    <span id="quietHoursBadge" class="badge badge-off">关闭</span>
+                </div>
+                <div class="card-desc" id="quietHoursDesc">时段 --:-- ~ --:--</div>
+                <div class="card-foot" id="quietHoursNow">--</div>
+            </div>
+            <div class="card" id="card-passive">
+                <div class="card-head">
+                    <span class="card-icon">💤</span>
+                    <span class="card-name">被动截断</span>
+                    <span id="passiveBadge" class="badge badge-off">关闭</span>
+                </div>
+                <div class="card-desc" id="passiveDesc">--</div>
+                <div class="card-foot" id="passiveNow">--</div>
+            </div>
+            <div class="card" id="card-critic">
+                <div class="card-head">
+                    <span class="card-icon">✂️</span>
+                    <span class="card-name">批评截断</span>
+                    <span id="criticBadge" class="badge badge-off">关闭</span>
+                </div>
+                <div class="card-desc" id="criticDesc">--</div>
+                <div class="card-foot" id="criticNow">--</div>
+            </div>
+        </div>
+
+        <div class="section-title">主动回复概率</div>
+        <div class="card prob-card">
+            <div class="prob-left">
+                <div class="prob-label">当前生效概率</div>
+                <div class="prob-value" id="probValue">--%</div>
+                <div class="prob-range" id="probRange">范围 -- ~ --</div>
+            </div>
+            <div class="prob-right">
+                <div class="prob-row">
+                    <span class="prob-key">模式</span>
+                    <span id="probMode" class="badge badge-off">--</span>
+                </div>
+                <div class="prob-row"><span class="prob-key">预设档位</span><span id="probPreset" class="prob-val">--</span></div>
+                <div class="prob-row"><span class="prob-key">手动值</span><span id="probManual" class="prob-val">--</span></div>
+                <div class="prob-row"><span class="prob-key">手动回退</span><span id="probRevert" class="prob-val">--</span></div>
+                <div class="prob-row"><span class="prob-key">手动截止</span><span id="probUntil" class="prob-val">--</span></div>
+                <div class="prob-row"><span class="prob-key">自动调控</span><span id="probAutoState" class="prob-val">--</span></div>
+            </div>
+            <div class="prob-link">
+                <div class="prob-row"><span class="prob-key">主配置联动（扩展功能→主动回复）</span><span id="cmdLink" class="prob-val">--</span></div>
+            </div>
+        </div>
+
+        <div class="section-title">截断进行中</div>
+        <div id="truncWrap" class="card">
+            <div id="truncBody" class="trunc-body">
+                <div class="trunc-empty">暂无正在截断的用户</div>
+            </div>
+        </div>
+
+        <div class="section-title">关键词配置</div>
+        <div class="grid grid-2">
+            <div class="card kw-card">
+                <div class="card-head">
+                    <span class="card-icon">😴</span>
+                    <span class="card-name">被动截断关键词</span>
+                </div>
+                <div id="passiveKw" class="kw-list">--</div>
+            </div>
+            <div class="card kw-card">
+                <div class="card-head">
+                    <span class="card-icon">😤</span>
+                    <span class="card-name">批评截断关键词</span>
+                </div>
+                <div id="criticKw" class="kw-list">--</div>
+            </div>
+        </div>
+
+        <div class="section-title">运行时状态文件</div>
+        <div id="stateFiles" class="card files-card">
+            <div class="file-row"><span class="file-key">--</span><span class="file-val">--</span></div>
+        </div>
+
+        <div class="footbar">
+            <span id="refreshInfo">--</span>
+            <button id="refreshBtn" type="button">立即刷新</button>
+        </div>
+    </div>
+    <script type="module" src="./app.js?v=1.5.1"></script>
+</body>
+</html>

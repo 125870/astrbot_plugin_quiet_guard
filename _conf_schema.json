@@ -1,0 +1,170 @@
+{
+  "active_probability": {
+    "type": "object",
+    "description": "主动回复概率调控",
+    "hint": "四种模式：auto=自动调控(按群内bot/管理员数量阶梯实时计算)；preset=预设档位(保守/均衡/活跃，可下拉选择)；manual=手动固定值(生效N分钟后自动切回auto)；off=关闭主动回复。也可在对话中发「守卫 概率」查看选项并随时切换；当前生效概率实时写入 /root/AstrBot/data/proactive_prob/probability_status.json",
+    "items": {
+      "mode": {
+        "type": "string",
+        "default": "auto",
+        "description": "概率模式（下拉选择）",
+        "hint": "auto=自动调控；preset=预设档位（选下方档位）；manual=手动固定值（默认20分钟后自动切回auto）；off=关闭主动回复",
+        "options": [
+          "auto",
+          "preset",
+          "manual",
+          "off"
+        ]
+      },
+      "preset_level": {
+        "type": "string",
+        "default": "normal",
+        "description": "预设档位（mode=preset 时生效）",
+        "hint": "low=保守0.005；normal=均衡0.02；high=活跃0.04",
+        "options": [
+          "low",
+          "normal",
+          "high"
+        ]
+      },
+      "manual_value": {
+        "type": "float",
+        "default": 0.02,
+        "description": "手动固定概率值",
+        "hint": "mode=manual 时生效，范围 0.001~0.05（超出自动钳制）"
+      },
+      "manual_revert_minutes": {
+        "type": "int",
+        "default": 20,
+        "description": "手动模式自动回退时间(分钟)",
+        "hint": "手动调控生效 N 分钟后自动切回 auto"
+      },
+      "p_max": {
+        "type": "float",
+        "default": 0.05,
+        "description": "自动调控概率上限",
+        "hint": "自动模式概率上限，0~1"
+      },
+      "p_min": {
+        "type": "float",
+        "default": 0.001,
+        "description": "自动调控概率下限",
+        "hint": "自动模式概率下限，0~1，需小于等于上限"
+      }
+    }
+  },
+  "total_silence": {
+    "type": "object",
+    "description": "关闭全部被动回复（总静音）",
+    "hint": "开启后本机停止一切被动回复：普通消息、被艾特、被引用回复都不再说任何话，同时停止当前会话（不再调用LLM）。仅主人「守卫」指令仍可响应，便于随时关闭。也可发「守卫 静音 开|关」切换，面板改动60秒内自动生效。",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": false,
+        "description": "关闭全部被动回复",
+        "hint": "true=总静音：一切消息（含艾特/引用）一律不回复；false=正常回复"
+      }
+    }
+  },
+  "passive_cutoff": {
+    "type": "object",
+    "description": "被动截断（互道晚安 / 话题收尾）",
+    "hint": "命中收尾语后对该个体截断一段时间不回复，只影响该个体、不影响他人",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "启用被动截断",
+        "hint": "关闭后互道晚安/话题收尾不再触发截断"
+      },
+      "cutoff_minutes": {
+        "type": "int",
+        "default": 10,
+        "description": "截断时长(分钟)"
+      },
+      "goodnight_window_minutes": {
+        "type": "int",
+        "default": 5,
+        "description": "互道晚安判定窗口(分钟)"
+      },
+      "extra_keywords": {
+        "type": "list",
+        "default": [],
+        "description": "追加收尾/晚安关键词",
+        "hint": "命中即触发被动截断。支持逗号/顿号/空格分隔多个，如：就这样吧,聊完了,不说了。也可发「守卫 收尾词 添加 xxx」添加"
+      }
+    }
+  },
+  "criticism_cutoff": {
+    "type": "object",
+    "description": "批评截断",
+    "hint": "收到针对本机的批评后对该个体截断一段时间不回复",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "启用批评截断"
+      },
+      "cutoff_minutes": {
+        "type": "int",
+        "default": 10,
+        "description": "截断时长(分钟)"
+      },
+      "extra_keywords": {
+        "type": "list",
+        "default": [],
+        "description": "追加批评关键词",
+        "hint": "命中即触发批评截断。支持逗号/顿号/空格分隔多个，如：蠢死了,回答太差,不会说话。也可发「守卫 批评词 添加 xxx」添加"
+      }
+    }
+  },
+  "quiet_hours": {
+    "type": "object",
+    "description": "深夜禁言时段",
+    "hint": "该时段内停止一切主动/被动回复（含主人），start==end 视为不设禁言",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "启用深夜禁言"
+      },
+      "start_hour": {
+        "type": "int",
+        "default": 1,
+        "description": "开始小时(0-23)",
+        "hint": "如 1=凌晨1点起，23=晚上11点起(跨零点)"
+      },
+      "end_hour": {
+        "type": "int",
+        "default": 7,
+        "description": "结束小时(0-23)",
+        "hint": "如 7=早上7点止(不含该小时)"
+      }
+    }
+  },
+  "scene_aware": {
+    "type": "object",
+    "description": "场景感知联动（联动 context_aware 防误判）",
+    "hint": "判定一条消息究竟是不是在跟本机(bot)说话：群友互道晚安、话题收尾、批评他人都不该截断本机与该用户。开启后由 context_aware 推断对话对象，只有高置信度判定'对bot说话'才触发/维持截断。",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "default": true,
+        "description": "启用场景感知联动",
+        "hint": "关闭后回到旧行为：按关键词直接触发，不再判断对话对象"
+      },
+      "fallback_builtin": {
+        "type": "bool",
+        "default": true,
+        "description": "context_aware 不可用时内置降级",
+        "hint": "内置降级规则：私聊/@bot/引用bot/唤醒词前缀命中即视为对bot说话；关闭后 context_aware 不可用时一律保守不触发"
+      },
+      "strict_unknown": {
+        "type": "bool",
+        "default": true,
+        "description": "无法判断时保守处理",
+        "hint": "true=判定不了对话对象就不触发截断（最保守）；false=判定不了时按旧行为触发"
+      }
+    }
+  }
+}

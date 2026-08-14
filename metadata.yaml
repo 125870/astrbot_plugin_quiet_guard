@@ -1,0 +1,7 @@
+name: astrbot_plugin_quiet_guard
+display_name: 规则守卫
+desc: 深夜禁言/被动截断/批评截断直接接入消息回复链路，纯规则零 Token；联动「上下文场景感知增强」判定消息是否真的在跟本机说话，群聊互聊/批评他人不误判；支持面板与主人指令双通道配置（主动概率手动调控自动回退、被动/批评开关与追加关键词、禁言时段调控、场景感知策略），主动回复概率双向同步主配置 cmd_config.json「扩展功能→主动回复」；插件页专属仪表盘实时监控全部守卫状态与生效概率，截断列表展示每人截断原因并可单独解除（被动/批评分类删除）；自带 60 秒定时器热载配置并刷新状态
+version: v1.6.1
+author: 222
+astrbot_version: ">=4.17.6"
+repo: https://github.com/125870/astrbot_plugin_quiet_guard.git
